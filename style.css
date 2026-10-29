@@ -553,13 +553,15 @@ nav {
   border: 4px solid #ffffff;
 
   img {
-    display: block;                      /* an inline img leaves a text-line gap under it */
+    display: block;
+    /* an inline img leaves a text-line gap under it */
     width: 100%;
     border: 0;
   }
 
   figcaption {
-    position: absolute;                  /* out of the flow; measured from .hero */
+    position: absolute;
+    /* out of the flow; measured from .hero */
     left: 0;
     right: 0;
     bottom: 0;
@@ -652,4 +654,113 @@ h2 {
       padding-left: 1.1rem;
     }
   }
+}
+
+/* ============================================================
+   Combinators, pseudo-classes, pseudo-elements.
+
+   A COMBINATOR joins two selectors and says how the elements relate.
+   You have used one since L2: the space, "inside, at any depth". A
+   nested block IS that space. Today the other three get names:
+       >   a direct child           .trail-groups > li
+       +   the very next sibling    h2 + p
+       ~   every later sibling      legend ~ p
+
+   A PSEUDO-CLASS (one colon) is a state the element is in: :hover,
+   :first-child, :checked. A PSEUDO-ELEMENT (two colons) is a part of
+   the element that has no tag of its own: ::first-letter, ::before.
+   ============================================================ */
+
+/* --- ADJACENT SIBLING, +: the element directly after. The first
+       paragraph under a heading sits tight to it. Flat: every h2. --- */
+h2+p {
+  margin-top: .5rem;
+}
+
+/* --- in the glossary, every term that follows a definition gets air.
+       Nested: the rule belongs to the dl. --- */
+dl {
+  dd+dt {
+    margin-top: 1rem;
+  }
+}
+
+/* --- GENERAL SIBLING, ~: every later sibling. In the fieldset every p
+       after the legend is a radio row; tighten them. --- */
+fieldset {
+  legend~p {
+    margin: .35rem 0;
+  }
+}
+
+/* --- PSEUDO-CLASSES on the form: :checked is "ticked", and + reaches
+       the label right after it; :focus-within is "something inside me
+       has focus", so the whole row lights up while you type in it. --- */
+form {
+  input:checked+label {
+    font-weight: 700;
+  }
+
+  p:focus-within {
+    background-color: var(--light);
+  }
+}
+
+/* --- :not(): a separator under every step except the last. :last-child
+       is "I am the last of my siblings"; :not() flips it. --- */
+#route {
+  li:not(:last-child) {
+    border-bottom: 1px dotted var(--line);
+    padding-bottom: .25rem;
+    margin-bottom: .25rem;
+  }
+}
+
+/* :nth-child(even), from L7, is the same family: (even), (odd), (3),
+   (2n+1) — a formula over the element's place among its siblings. */
+
+/* --- PSEUDO-ELEMENTS. ::first-letter is the first letter of the block,
+       as if it had a tag. The drop cap floats (L9) so the lines wrap it.
+       A second .intro block: a later rule for the same box, as with the
+       body rules in L2–L5. --- */
+.intro {
+  p::first-letter {
+    float: left;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font-size: 3rem;
+    line-height: .85;
+    padding-right: .35rem;
+    color: var(--dark);
+  }
+}
+
+/* --- ::before draws a part that is not in the HTML. It needs content,
+       even if empty. A big opening quote mark, positioned on the box
+       (position: relative + absolute, L8); the quote's padding grows to
+       make room for it. --- */
+blockquote {
+  position: relative;
+  padding-left: 3rem;
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    left: .8rem;
+    top: .3rem;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+}
+
+/* --- ::marker is the bullet or number itself; ::selection is the text
+       the reader has highlighted. Both flat: they are the whole site. --- */
+li::marker {
+  color: var(--accent);
+}
+
+::selection {
+  background-color: var(--dark);
+  color: #ffffff;
 }
