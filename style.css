@@ -103,8 +103,18 @@ a {
        the header. (The nav's links had a rule here too, until L8 moved the
        nav out of the header and into a block of its own.) --- */
 header {
-  background-color: var(--dark);
-  color: #ffffff;
+    padding: 1rem 1.5rem;
+    color: #ffffff;
+    background-image: linear-gradient(to right, var(--dark), var(--bright));
+
+    p {
+        margin: 0;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
 }
 
 header h1 {
